@@ -193,35 +193,90 @@ dialog button{font:600 1rem Hanken,sans-serif;color:#fff;background:none;border:
   .services h2{position:static}
   .contact::before{background:linear-gradient(#071a18b0,#071a18d8)}
 }
+/* ---------- phone ---------- */
 @media (max-width:700px){
-  .top{gap:8px;padding-block:12px}
+  body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+  h2{font-size:clamp(2.3rem,11.2vw,3.2rem)}
+  .top{gap:8px;padding-block:max(12px,env(safe-area-inset-top)) 12px;transition:transform .4s var(--ease)}
   .top nav{display:none}
+  .top.solid{transform:translateY(-110%)} /* the bottom bar takes over */
   .call{margin-left:auto}
   .brand .tree{width:46px}.brand b{font-size:1.12rem}
-  .lede .btn{flex:1 1 auto}
-  .fir.near{display:none}
-  .fir.mid{height:74svh;--x:86px}
-  .about ul{grid-template-columns:1fr}
-  .about li,.about li+li{padding:20px 0;border-left:0;border-bottom:1px solid #ffffff30}
-  .about li:last-child{border-bottom:0;padding-bottom:40px}
-  .pin figcaption{max-width:none;right:var(--gut);bottom:150px}
-  .steps{left:var(--gut);bottom:84px}.steps button{flex:1;padding-inline:6px}
-  .services dl div{grid-template-columns:1fr}
-  .dock{position:fixed;z-index:15;inset:auto 0 0;display:flex;align-items:center;justify-content:center;min-height:56px;padding-bottom:env(safe-area-inset-bottom);background:var(--glow);color:#1d1405;font-weight:600;text-decoration:none;transform:translateY(110%);visibility:hidden;transition:transform .35s var(--ease),visibility .35s}
-  .dock.up{transform:none;visibility:visible}
-  footer{padding-bottom:90px}
-  dialog{max-width:100vw}dialog img{max-width:100vw}dialog button{padding-right:20px}
-}
-@media (max-width:700px) and (orientation:portrait){
-  /* portrait crop of the hero plate: columns 420–1980 of 2400 */
-  .scene{--w:max(100vw,118.8svh)}
+
+  /* the pull-in: a wider view of the house, deeper woods, a longer push */
+  .hero{height:250svh}
+  .scene{--w:max(174vw,93svh);margin-left:calc(var(--w)*-.535);transform-origin:52% 50%;transform:translateY(calc(var(--t)*2svh)) scale(calc(1 + var(--t)*.95))}
   .scene .back{left:17.5%;width:65%;max-width:none}
-  .scene h1{bottom:calc(100% - 38.1%)}
-  .shade{background:linear-gradient(#071a1899,#071a1800 22%,#071a1800 44%,#071a18d9 72%,#071a18f0)}
+  .scene::after{content:"";position:absolute;inset:auto 0 -1px;height:24%;background:linear-gradient(#071a1800,#071a18)}
+  .scene h1{bottom:calc(100% - 38.3%);left:calc(53.5% - 50vw);right:auto;width:100vw}
+  .word{font-size:15vw}
+  .shade{background:linear-gradient(#071a1899,#071a1800 20%,#071a1800 48%,#071a18e6 74%,#071a18);opacity:calc(1 - var(--t)*.85)}
+  .fir.mid{height:88svh;bottom:4svh;--x:47vw;--out:calc(var(--t)*-78% + (1 - var(--in))*26%);--k:calc(1 + var(--t)*.7)}
+  .fir.near{height:112svh;bottom:-14svh;--x:35vw;--out:calc(var(--t)*-105% + (1 - var(--in))*34%);--k:calc(1 + var(--t)*1.1)}
+  .lede{bottom:max(24px,env(safe-area-inset-bottom));gap:20px}
+  .lede p{font-size:clamp(1.55rem,7.2vw,2rem)}
+  .lede div{width:100%}
+  .lede .btn{flex:1 1 100%;min-height:56px;font-size:1.06rem}
+
+  .about{padding-top:76px}
+  .about ul{grid-template-columns:1fr;margin-top:56px}
+  .about li,.about li+li{padding:20px 0;border-left:0;border-bottom:1px solid #ffffff30}
+  .about li:last-child{border-bottom:0;padding-bottom:44px}
+
+  /* walkthrough: each photo fills the screen and pans as you scroll */
+  .walk{height:440svh}
+  .pin figure img{width:auto;max-width:none;height:100%;transform:translateX(calc((var(--a) + (var(--b) - var(--a))*var(--q,.7))*(100vw - 100%)))}
+  .pin figure::after{background:linear-gradient(#071a18b8,#071a1800 26%,#071a1800 50%,#071a18f0 88%)}
+  .walk-head{top:max(26px,env(safe-area-inset-top))}
+  .pin figcaption{max-width:none;right:var(--gut);bottom:calc(146px + env(safe-area-inset-bottom))}
+  .steps{left:var(--gut);bottom:calc(80px + env(safe-area-inset-bottom))}
+  .steps button{flex:1;padding-inline:6px;min-height:48px}
+
+  /* close-ups: swipe */
+  .details{padding-block:76px}
+  .mosaic{display:flex;gap:12px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none;overscroll-behavior-x:contain}
+  .mosaic::-webkit-scrollbar{display:none}
+  .mosaic figure{flex:0 0 80%;scroll-snap-align:start}
+  .mosaic figure img,.mosaic .a img{height:auto;min-height:0;aspect-ratio:4/5;animation:none}
+  .mosaic .d img{object-position:62% 50%}
+
+  .shingle .wide button{aspect-ratio:1/1}
+  .shingle .wide img{object-position:62% 50%}
+  .north img{aspect-ratio:5/4}
+  .services{padding-block:76px;gap:28px}
+  .services dl div{grid-template-columns:1fr}
+
+  /* contact: the porch first, then one-tap ways to reach them */
+  .contact .bg{height:118vw;object-position:56% 50%}
+  .contact::before{inset:0 0 auto;height:119vw;background:linear-gradient(#071a1800 38%,#071a18 96%)}
+  .inner{padding:86vw var(--gut) 0;gap:44px}
+  .num{font-size:clamp(2.6rem,13.2vw,4rem);margin-top:26px;padding-block:6px}
+  address{display:grid;gap:0;margin-top:24px;border-top:1px solid #ffffff38}
+  address a{display:block;padding:16px 0;border-bottom:1px solid #ffffff38;text-decoration:none}
+  #ask{margin-inline:calc(var(--gut)*-1);padding:36px var(--gut) 40px}
+  #ask .btn{min-height:56px}
+  fieldset label{flex:1 1 auto}
+  #ask fieldset span{padding-inline:8px}
+
+  .dock{position:fixed;z-index:15;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr 1fr 1.35fr;padding-bottom:env(safe-area-inset-bottom);background:var(--paper);box-shadow:0 -1px 0 #0b3a3430;transform:translateY(110%);visibility:hidden;transition:transform .35s var(--ease),visibility .35s}
+  .dock.up{transform:none;visibility:visible}
+  .dock a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:62px;color:var(--brand);font-weight:600;text-decoration:none}
+  .dock a[aria-current]{box-shadow:inset 0 3px 0 var(--copper)}
+  .dock a:last-child{background:var(--brand);color:#fff}
+  .dock svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.8}
+  body:has(#ask :focus-visible) .dock{visibility:hidden} /* leave room for the keyboard */
+  footer{padding-block:28px}
+
+  /* photos open tall and swipe sideways */
+  dialog{max-width:100vw;width:100vw}
+  dialog .pan{overflow-x:auto}
+  dialog img{max-width:none;max-height:none;height:70vh;height:70svh}
+  dialog button{padding-right:20px}
 }
 
 /* no scripting, or reduced motion: everything laid out plainly */
 html:not(.js) .hero,.still .hero{height:100svh}
+html:not(.js) .dock{transform:none;visibility:visible}
 html:not(.js) .walk,.still .walk{height:auto}
 html:not(.js) .pin,.still .pin{position:relative;height:auto;overflow:visible}
 html:not(.js) .pin figure,.still .pin figure{position:relative;height:86svh;clip-path:none}
